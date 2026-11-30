@@ -14,6 +14,7 @@ import { useTranslation } from 'react-i18next'
 import { BaseDialog, DialogRef, Switch, TooltipIcon } from '@/components/base'
 import { useVerge } from '@/hooks/use-verge'
 import { showNotice } from '@/services/notice-service'
+import { APP_UPDATES_ENABLED } from '@/services/update'
 
 export const MiscViewer = forwardRef<DialogRef>((props, ref) => {
   const { t } = useTranslation()
@@ -204,7 +205,8 @@ export const MiscViewer = forwardRef<DialogRef>((props, ref) => {
           />
           <Switch
             edge="end"
-            checked={values.autoCheckUpdate}
+            disabled={!APP_UPDATES_ENABLED}
+            checked={APP_UPDATES_ENABLED && values.autoCheckUpdate}
             onChange={(_, c) =>
               setValues((v) => ({ ...v, autoCheckUpdate: c }))
             }
